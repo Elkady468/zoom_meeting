@@ -12,6 +12,7 @@ class ZoomMeeting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: "Zoom Meeting",
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: backgroundColor,
