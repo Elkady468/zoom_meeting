@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "524798914320",
+    "project_id": "zoom-meeting-3009b",
+    "storage_bucket": "zoom-meeting-3009b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:524798914320:android:15f0403e1dc7b1e990ff95",
+        "android_client_info": {
+          "package_name": "com.example.zoom"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMnt6PEPkhkgnrRDzV--x7yikH4y90DRY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
