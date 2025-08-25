@@ -1,9 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:zoom/resoures/auth_method.dart';
 import 'package:zoom/widgets/custom_button.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+  const HomeView({super.key, required this.authMethod});
   static const String id = "/homeId";
+  final AuthMethod authMethod;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,7 +30,13 @@ class HomeView extends StatelessWidget {
             Spacer(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: CustomButton(text: "Google Sign In"),
+              child: CustomButton(
+                text: "Google Sign In",
+                onTap: () async {
+                  await authMethod.signInWithGoogle();
+                  log("success");
+                },
+              ),
             ),
             Spacer(flex: 2),
           ],
