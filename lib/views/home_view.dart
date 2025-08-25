@@ -58,6 +58,7 @@ class _HomeViewState extends State<HomeView> {
       ),
       body: Column(
         children: [
+          SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -72,6 +73,14 @@ class _HomeViewState extends State<HomeView> {
                 text: 'Share Screen',
               ),
             ],
+          ),
+          Expanded(
+            child: Center(
+              child: Text(
+                "Create/Join Meetind with just a click!",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+              ),
+            ),
           ),
         ],
       ),
