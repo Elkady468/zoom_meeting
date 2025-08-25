@@ -1,9 +1,13 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthMethod {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+
+  Stream<User?> get getAuthChange => _auth.authStateChanges();
 
   bool _initialized = false;
 
@@ -19,7 +23,7 @@ class AuthMethod {
   }
 
   /// تسجيل الدخول باستخدام Google (Firebase)
-  Future<UserCredential> signInWithGoogle() async {
+  Future<void> signInWithGoogle() async {
     try {
       await _initGoogleSignIn();
 
@@ -38,11 +42,25 @@ class AuthMethod {
 
       // إنشاء Credential وربطه مع Firebase
       final credential = GoogleAuthProvider.credential(
-        //accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      return await _auth.signInWithCredential(credential);
+      UserCredential userCred = await _auth.signInWithCredential(credential);
+      User? user = userCred.user;
+
+      if (user != null) {
+        // حفظ البيانات في Firestore
+        await FirebaseFirestore.instance.collection("users").doc(user.uid).set(
+          {
+            "uid": user.uid,
+            "name": user.displayName,
+            "email": user.email,
+            "photoUrl": user.photoURL,
+            "createdAt": FieldValue.serverTimestamp(),
+          },
+          SetOptions(merge: true),
+        ); // merge: true لو عايز تحدث بدل ما تكتب فوق القديم
+      }
     } catch (e) {
       throw Exception("خطأ في تسجيل الدخول باستخدام Google: $e");
     }
@@ -55,5 +73,5 @@ class AuthMethod {
   }
 
   /// الحصول على المستخدم الحالي
-  User? get currentUser => _auth.currentUser;
+  User? get user => _auth.currentUser;
 }
